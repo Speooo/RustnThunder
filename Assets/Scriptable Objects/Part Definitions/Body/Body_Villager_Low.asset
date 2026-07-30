@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Body_Villager_Low
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Body_Villager_Low
+  type: 0
+  prefab: {fileID: 4547358571076182759, guid: 6d2393d3f1d4e2a4a8a47304728d2878, type: 3}
+  socketKey: 0
+  displayName: Villager Low
+  icon: {fileID: 21300000, guid: 0c4fccc974d2a8047972a64adcd73a68, type: 3}

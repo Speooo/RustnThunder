@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Body_Taxi_Low
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Body_Taxi_Low
+  type: 0
+  prefab: {fileID: 4118507386875186408, guid: 5dd2e24e831a5844ab15a8d06fbe73cd, type: 3}
+  socketKey: 0
+  displayName: Taxi Low
+  icon: {fileID: 21300000, guid: 0faf566a31dd2c74b9e10a6ce6ff04c1, type: 3}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Fenders_Front_Bulldog_Standard
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Fenders_Front_Bulldog_Standard
+  type: 4
+  prefab: {fileID: 7215221020590011311, guid: 78453bea793d6a54cbc4ccff826ccf00, type: 3}
+  socketKey: 3
+  displayName: Bulldog
+  icon: {fileID: 21300000, guid: 89076f4cdd50f6f4f9de59a34bd74f19, type: 3}

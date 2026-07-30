@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Bonnet_Prince
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Bonnet_Prince
+  type: 1
+  prefab: {fileID: 157642985753236727, guid: 61a0b058fdd3e4a429fb865412f24b9e, type: 3}
+  socketKey: 1
+  displayName: Prince
+  icon: {fileID: 21300000, guid: 3d881bd4d401cdd44acf86909e5aaa70, type: 3}

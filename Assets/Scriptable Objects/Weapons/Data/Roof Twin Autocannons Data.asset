@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b35fab52b6fb7c488f77b87d30fc694, type: 3}
+  m_Name: Roof Twin Autocannons Data
+  m_EditorClassIdentifier: Assembly-CSharp::HitscanWeaponData
+  displayName: Twin Autocannons
+  socket: 0
+  shootSfx: {fileID: 11400000, guid: c08211ca2d8248642b2424c84aea441b, type: 2}
+  autoTargeting: 1
+  damagePerHit: 6
+  fireRate: 2
+  spreadDegrees: 3
+  maxWeaponRange: 20
+  maxBullets: 10
+  minRangeHint: 0
+  maxRangeHint: 20

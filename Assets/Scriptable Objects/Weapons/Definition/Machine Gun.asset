@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dcabccc62a21954ebc764d75b2d0aa2, type: 3}
+  m_Name: Machine Gun
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponId: machineGun
+  description: "Front-firing minigun on the side of the car. \n\n-Medium damage\n-Hitscan\n-High
+    fire rate\n-Low accuracy"
+  weaponPrefab: {fileID: 8904286038599360458, guid: 5f90e86b4f7e30141a1a35a3bc923535, type: 3}
+  type: 3
+  displayName: 
+  icon: {fileID: 21300000, guid: f7887818d7b49ba4dbae298c8128e214, type: 3}

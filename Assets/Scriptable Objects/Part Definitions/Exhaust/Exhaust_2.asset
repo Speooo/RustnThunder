@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Exhaust_2
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Exhaust_2
+  type: 7
+  prefab: {fileID: 1661323504847435032, guid: 0d557d8a77134c641b4ea92065bc80e3, type: 3}
+  socketKey: 5
+  displayName: Short
+  icon: {fileID: 21300000, guid: d8775509acf44a048a656cca7a1ad804, type: 3}

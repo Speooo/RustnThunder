@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ce61327ebfe784c8071132d69bc7cd, type: 3}
+  m_Name: Cannon Shoot Sfx
+  m_EditorClassIdentifier: Assembly-CSharp::SoundDefinition
+  clips:
+  - {fileID: 8300000, guid: 4cd3c67cc89b58c4f8185458331aebfc, type: 3}
+  - {fileID: 8300000, guid: 480b02d64e8c0d94cb03d66d7b8bc2a7, type: 3}
+  - {fileID: 8300000, guid: cfcdcb75de2803f40bad4eb38090a6e3, type: 3}
+  - {fileID: 8300000, guid: 156b793c4db70d84ca29def8e93e0410, type: 3}
+  - {fileID: 8300000, guid: a016ddd944b558d4ea297679bf766f41, type: 3}
+  volume: 0.5
+  volumeRandom: {x: 0.95, y: 1}
+  pitchRandom: {x: 0.8, y: 1.2}
+  spatialBlend: 1
+  minDistance: 5
+  maxDistance: 100
+  loop: 0
+  playOnAwake: 0
+  priority: 128
+  mixerGroup: {fileID: -8177123347610203819, guid: 0d8ce9b26c69daa4697e683532864b8d, type: 2}
+  cooldown: 0

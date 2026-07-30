@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dcabccc62a21954ebc764d75b2d0aa2, type: 3}
+  m_Name: Cannon
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponId: cannon
+  description: "Front-firing launch cannon on the side of the car. \n\n-High damage\n-Low
+    speed\n-Low fire rate\n-Very low accuracy"
+  weaponPrefab: {fileID: 1810869857414519357, guid: 09b1af3de06db8347a7cebe00dd2cd6d, type: 3}
+  type: 2
+  displayName: 
+  icon: {fileID: 21300000, guid: 7dbc75192fed898429d2c27b2554bc87, type: 3}

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ce61327ebfe784c8071132d69bc7cd, type: 3}
+  m_Name: Big Explosion
+  m_EditorClassIdentifier: Assembly-CSharp::SoundDefinition
+  clips:
+  - {fileID: 8300000, guid: 3b9e0f279b2ad15498f4615c62025105, type: 3}
+  - {fileID: 8300000, guid: 1990a086a6a408942a1e58be7c96ff2a, type: 3}
+  volume: 0.5
+  volumeRandom: {x: 0.95, y: 1}
+  pitchRandom: {x: 0.9, y: 1.1}
+  spatialBlend: 1
+  minDistance: 15
+  maxDistance: 100
+  loop: 0
+  playOnAwake: 0
+  priority: 100
+  mixerGroup: {fileID: 923363722922668775, guid: 0d8ce9b26c69daa4697e683532864b8d, type: 2}
+  cooldown: 0

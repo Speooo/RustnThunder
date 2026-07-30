@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Wheel_HotRod_Stamp_2
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Wheel_HotRod_Stamp_2
+  type: 8
+  prefab: {fileID: 7565630176900304883, guid: e8885160051d9574db0ad7b56b9199a2, type: 3}
+  socketKey: 0
+  displayName: Hotrod Stamp 2
+  icon: {fileID: 21300000, guid: 7701a2637ae58d441875fcb4e44cfad3, type: 3}

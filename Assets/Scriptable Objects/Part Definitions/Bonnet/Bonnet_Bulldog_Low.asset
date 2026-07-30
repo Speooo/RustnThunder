@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Bonnet_Bulldog_Low
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Bonnet_Bulldog_Low
+  type: 1
+  prefab: {fileID: 3050281784723763446, guid: 4ea75c95d13830a4990cd1264c98840b, type: 3}
+  socketKey: 1
+  displayName: Bulldog Low
+  icon: {fileID: 21300000, guid: c11add10cb5383d459fb21b30b02e170, type: 3}

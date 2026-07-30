@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dcabccc62a21954ebc764d75b2d0aa2, type: 3}
+  m_Name: Roof Twin Autocannons
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDefinition
+  weaponId: roofTwinAutocannons
+  description: "Auto-targeting twin cannons on the roof of the car. \n\n-Low damage\n-Hitscan\n-Medium
+    fire rate\n-Medium accuracy"
+  weaponPrefab: {fileID: 8931002743113479930, guid: 866f109dbad60854b8528b2748492e29, type: 3}
+  type: 0
+  displayName: 
+  icon: {fileID: 21300000, guid: 4541c0dc186f8c9449bd03cf4189fe5b, type: 3}

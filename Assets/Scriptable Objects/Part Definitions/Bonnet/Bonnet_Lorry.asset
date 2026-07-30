@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Bonnet_Lorry
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Bonnet_Lorry
+  type: 1
+  prefab: {fileID: 5114649426617237647, guid: 8cf8d29a62c527244881f5fc16036a0e, type: 3}
+  socketKey: 1
+  displayName: Lorry
+  icon: {fileID: 21300000, guid: 11402a416bc3c944f86c577ae8da3be4, type: 3}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Wheel_Buggy_Bowl_lvl3
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Wheel_Buggy_Bowl_lvl3
+  type: 8
+  prefab: {fileID: 2779986437161776619, guid: 7d4c892e08b8ac241b30d8a2c1543646, type: 3}
+  socketKey: 0
+  displayName: Bowl 3
+  icon: {fileID: 21300000, guid: 695603661e6982043ad1fd12f454ba35, type: 3}

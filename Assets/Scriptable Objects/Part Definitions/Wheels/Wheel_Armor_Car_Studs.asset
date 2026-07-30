@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Wheel_Armor_Car_Studs
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Wheel_Armor_Car_Studs
+  type: 8
+  prefab: {fileID: 2489870146318615209, guid: 706daf03faf2b854da1550930f800993, type: 3}
+  socketKey: 0
+  displayName: Armor Studs
+  icon: {fileID: 21300000, guid: 5b1ce2597c3f2e54fad40d27f4974eb1, type: 3}

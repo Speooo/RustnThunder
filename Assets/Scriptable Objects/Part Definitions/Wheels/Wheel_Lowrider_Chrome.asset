@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deef186be0b7cae4c9338fbfba0f4883, type: 3}
+  m_Name: Wheel_Lowrider_Chrome
+  m_EditorClassIdentifier: Assembly-CSharp::CarPartDefinition
+  partId: Wheel_Lowrider_Chrome
+  type: 8
+  prefab: {fileID: 5756294382893531889, guid: f8f62e82d683e6843b7e7e1bbdc069fe, type: 3}
+  socketKey: 0
+  displayName: Lowrider Chrome
+  icon: {fileID: 21300000, guid: 7ca2c2719a3bef046ab71099879e6a32, type: 3}
