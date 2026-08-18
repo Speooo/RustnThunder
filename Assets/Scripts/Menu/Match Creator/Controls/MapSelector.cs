@@ -4,35 +4,43 @@ using UnityEngine;
 public class MapSelector : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI textResult;
-    [SerializeField] private int mapTotal = 1;
+    [SerializeField] private MapData[] maps;
 
-    private int currentIndex = 1;
+    private int currentIndex;
 
-    public event System.Action<int> OnMapIndexChanged;
+    public event System.Action<MapData> OnMapSelectedChanged;
+
+    public void OnStart()
+    {
+        currentIndex = 0;
+        UpdateSelection();
+    }
 
     public void IncrementMapIndex()
     {
         currentIndex++;
 
-        if (currentIndex > mapTotal)
-        {
-            currentIndex = 1;
-        }
+        if (currentIndex >= maps.Length)
+            currentIndex = 0;
 
-        OnMapIndexChanged?.Invoke(currentIndex);
-        textResult.text = currentIndex.ToString();
+        UpdateSelection();
     }
 
     public void DecrementMapIndex()
     {
         currentIndex--;
 
-        if (currentIndex < 1)
-        {
-            currentIndex = mapTotal;
-        }
+        if (currentIndex < 0)
+            currentIndex = maps.Length;
 
-        OnMapIndexChanged?.Invoke(currentIndex);
-        textResult.text = currentIndex.ToString();
+        UpdateSelection();
+    }
+
+    private void UpdateSelection()
+    {
+        MapData map = maps[currentIndex];
+
+        OnMapSelectedChanged?.Invoke(map);
+        textResult.text = map.displayName;
     }
 }

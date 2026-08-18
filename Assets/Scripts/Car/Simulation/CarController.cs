@@ -74,12 +74,17 @@ public class CarController : MonoBehaviour
             CameraController.Instance.Initialise(cameraTarget, rb);
             CameraController.Instance.TransitionToGameCam();
         }
+
+        if (MatchManager.Instance == null)
+        {
+            ConfigureCarStats();
+        }
     }
 
     public void InitialiseCarController(ICarInputSource inputSource)
     {
         input = inputSource;
-
+        
         bool isPlayer = ReferenceEquals(inputSource, PlayerInputCarControl.Instance);
         if (!isPlayer)
             return;

@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class UnlocksPopups : MonoBehaviour
 {
-    [SerializeField] private NotificationPopup popup;
-
     private void Start()
     {
         if (UnlocksMenuPopupQueue.newPartsUnlocked.Count > 0 || UnlocksMenuPopupQueue.newUpgrades.Count > 0)
@@ -13,6 +11,8 @@ public class UnlocksPopups : MonoBehaviour
 
     private IEnumerator ShowNewUnlocks()
     {
+        yield return new WaitForSeconds(1f);
+
         Debug.Log($"New Parts: {UnlocksMenuPopupQueue.newPartsUnlocked.Count}.");
         Debug.Log($"New Upgrades: {UnlocksMenuPopupQueue.newUpgrades.Count}.");
 
@@ -20,7 +20,8 @@ public class UnlocksPopups : MonoBehaviour
         {
             bool confirmed = false;
 
-            popup.Show($"You have unlocked a new part: {part} !", () => confirmed = true);
+            Debug.Log($"Unlocked new part {part}.");
+            NotificationPopup.Instance.ShowPopup($"You have unlocked a new part: {part} !", () => confirmed = true);
 
             yield return new WaitUntil(() => confirmed);
         }
@@ -29,7 +30,8 @@ public class UnlocksPopups : MonoBehaviour
         {
             bool confirmed = false;
 
-            popup.Show($"You have unlocked a new upgrade: {upgrade.upgradeId} !", () => confirmed = true);
+            Debug.Log($"Unlocked new part {upgrade.upgradeId}.");
+            NotificationPopup.Instance.ShowPopup($"You have unlocked a new upgrade: {upgrade.upgradeId} !", () => confirmed = true);
 
             yield return new WaitUntil(() => confirmed);
         }
@@ -37,5 +39,11 @@ public class UnlocksPopups : MonoBehaviour
         Debug.Log("Unlock popups ran successfully.");
 
         UnlocksMenuPopupQueue.RemoveNewUnlocksQueue();
+    }
+
+    [ContextMenu("Force Show")]
+    public void ForceShow()
+    {
+        NotificationPopup.Instance.gameObject.SetActive(true);
     }
 }

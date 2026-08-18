@@ -6,7 +6,7 @@ public class PlayerInputCarControl : MonoBehaviour, ICarInputSource
 
     private InputState current;
 
-    private InputSystem inputSystem;
+    private InputActions inputActions;
 
     private bool inputLocked = true;
     public bool IsInputLocked => inputLocked;
@@ -18,12 +18,12 @@ public class PlayerInputCarControl : MonoBehaviour, ICarInputSource
         
         if (PlayerInputManager.Instance != null)
         {
-            inputSystem = PlayerInputManager.Instance.InputSystem;
+            inputActions = PlayerInputManager.Instance.InputActions;
         }
         else
         {
-            inputSystem = new();
-            inputSystem.Car.Enable();
+            inputActions = new();
+            inputActions.Car.Enable();
         }
     }
 
@@ -40,12 +40,12 @@ public class PlayerInputCarControl : MonoBehaviour, ICarInputSource
     private InputState GatherInput()
     {
         return new InputState(
-            Mathf.Clamp(inputSystem.Car.Throttle.ReadValue<float>(), -1f, 1f),
-            Mathf.Clamp(inputSystem.Car.Steering.ReadValue<float>(), -1f, 1f),
-            inputSystem.Car.Handbreak.IsPressed(),
-            inputSystem.Car.Boost.WasPressedThisFrame(),
-            inputSystem.Car.PrimaryFire.IsPressed(),
-            inputSystem.Car.SecondaryFire.IsPressed());
+            Mathf.Clamp(inputActions.Car.Throttle.ReadValue<float>(), -1f, 1f),
+            Mathf.Clamp(inputActions.Car.Steering.ReadValue<float>(), -1f, 1f),
+            inputActions.Car.Handbreak.IsPressed(),
+            inputActions.Car.Boost.WasPressedThisFrame(),
+            inputActions.Car.PrimaryFire.IsPressed(),
+            inputActions.Car.SecondaryFire.IsPressed());
     }
 }
 

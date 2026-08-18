@@ -8,45 +8,20 @@ public class UnlocksHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        if (MatchManager.Instance == null)
-        {
-            Debug.Log("no match manager instance");
-            return;
-        }
-        MatchManager.Instance.OnPhaseChanged += OnPhaseChanged;
+        RaceProgressManager.Instance.OnDriverFinished += OnDriverFinished;
     }
 
     private void OnDisable()
     {
-        MatchManager.Instance.OnPhaseChanged -= OnPhaseChanged;
+        RaceProgressManager.Instance.OnDriverFinished -= OnDriverFinished;
     }
 
-    private void OnPhaseChanged(MatchManager.MatchPhase phase)
+    private void OnDriverFinished(CarDriver driver)
     {
-        if (phase == MatchManager.MatchPhase.Finished)
+        if (driver.IsPlayer && driver.FinishPlace == 1)
         {
-            CarDriver player = null;
-            
-            foreach (var driver in MatchManager.Instance.Drivers)
-            {
-                if (!driver.IsPlayer)
-                    continue;
-                
-                player = driver;
-            }
-
-            if (player != null && player.FinishPlace == 1)
-            {
-                HandleUnlocks();
-                Debug.Log("Handle unlocks successfully ran.");
-            }
-            else
-            {
-                Debug.Log("Couldnt find player or player was not first.");
-
-                if (player != null)
-                    Debug.Log(player.FinishPlace);
-            }
+            HandleUnlocks();
+            Debug.Log("Handle unlocks successfully ran.");
         }
     }
 
@@ -63,13 +38,7 @@ public class UnlocksHandler : MonoBehaviour
 
     private void UpdateHighestLevel()
     {
-        int mapIndex = MatchSettings.MapIndex;
-        int difficulty = MatchSettings.Difficulty;
-
-        if (UnlocksManager.TryAddNewMapBeaten(mapIndex, difficulty))
-            Debug.Log($"Progressed maps beaten. New map beaten: {mapIndex}. Difficulty: {difficulty}.");
-        else
-            Debug.Log($"Failed to progress maps beaten. Map beaten: {mapIndex}. Difficulty: {difficulty}.");
+        
     }
 
     private void UnlockNewPart()

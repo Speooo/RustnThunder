@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -14,8 +13,9 @@ public class BonusPickup : MonoBehaviour
     [SerializeField] private GameObject deathEffect;
     [SerializeField] private GameObject mysteryEffect;
 
-    private float spawnCooldown = 5f;
+    private const float SpawnCooldown = 5f;
     private bool isAvailable;
+    private bool randomBase = false;
 
     private enum PickupType
     {
@@ -24,14 +24,26 @@ public class BonusPickup : MonoBehaviour
         Boost,
         Health,
         Death,
-        Mystery
+        //Mystery
     }
 
     private void Awake()
     {
         if (type == PickupType.Random)
         {
-            int random = UnityEngine.Random.Range(1, 6);
+            randomBase = true;
+            var random = Random.Range(1, 5); // 6 with mystery
+            type = (PickupType)random;
+        }
+
+        SetAvailable(true);
+    }
+
+    private void InitialisePickup()
+    {
+        if (randomBase)
+        {
+            var random = Random.Range(1, 5); // 6 with mystery
             type = (PickupType)random;
         }
 
@@ -40,9 +52,9 @@ public class BonusPickup : MonoBehaviour
 
     private IEnumerator BeginRespawnCooldown()
     {
-        yield return new WaitForSeconds(spawnCooldown);
+        yield return new WaitForSeconds(SpawnCooldown);
 
-        SetAvailable(true);
+        InitialisePickup();
     }
 
     private void AmmoTrigger(WeaponController weapon)
@@ -65,36 +77,36 @@ public class BonusPickup : MonoBehaviour
         health.Die();
     }
 
-    private void MysteryTrigger()
-    {
-        // future content
-    }
+    // private void MysteryTrigger()
+    // {
+    //     // future content
+    // }
 
-    private void SetAvailable(bool enabled)
+    private void SetAvailable(bool isEnabled)
     {
-        isAvailable = enabled;
+        isAvailable = isEnabled;
 
         switch (type)
         {
             case PickupType.Ammo:
-                ammoEffect.SetActive(enabled);
+                ammoEffect.SetActive(isEnabled);
                 break;
 
             case PickupType.Boost:
-                boostEffect.SetActive(enabled);
+                boostEffect.SetActive(isEnabled);
                 break;
 
             case PickupType.Health:
-                healthEffect.SetActive(enabled);
+                healthEffect.SetActive(isEnabled);
                 break;
 
             case PickupType.Death:
-                deathEffect.SetActive(enabled);
+                deathEffect.SetActive(isEnabled);
                 break;
 
-            case PickupType.Mystery:
-                mysteryEffect.SetActive(enabled);
-                break;
+            //case PickupType.Mystery:
+            //    mysteryEffect.SetActive(enabled);
+            //    break;
         }
     }
 
@@ -126,9 +138,9 @@ public class BonusPickup : MonoBehaviour
                     DeathTrigger(health2);
                 break;
 
-            case PickupType.Mystery:
-                MysteryTrigger();
-                break;
+            //case PickupType.Mystery:
+            //    MysteryTrigger();
+            //    break;
         }
 
         SetAvailable(false);

@@ -1,15 +1,17 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 [Serializable]
 public class SaveData
 {
-    public int saveVersion = SaveSystem.CurrentSaveVersion;
+    public string saveVersion = Application.version;
+    public bool completedTutorial = false;
 
     public PlayerGameSettings settings = new();
     public CarRecipe activeCarRecipe = new();
 
-    public List<HighestLevelsBeaten> highestLevelsBeaten = new();
+    public int campaignLevelReached = 0;
     public List<string> partsUnlocked = new();
     public List<UpgradeUnlock> upgradesUnlocked = new();
 }
@@ -19,11 +21,4 @@ public class UpgradeUnlock
 {
     public CarStatModifier.Stat upgradeStat;
     public CarStatModifier.Tier upgradeTier;
-}
-
-[Serializable]
-public class HighestLevelsBeaten
-{
-    public int map;
-    public int difficulty;
 }

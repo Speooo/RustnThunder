@@ -45,7 +45,7 @@ public class CarResetHandler : MonoBehaviour
 
     private void Update()
     {
-        if (isDead || controller.Input.IsInputLocked) return;
+        if (isDead || controller.Input.IsInputLocked || currentRespawnPoint == null) return;
 
         offBoundsCheckTimer += Time.deltaTime;
 

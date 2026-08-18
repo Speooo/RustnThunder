@@ -69,7 +69,7 @@ public abstract class Weapon : MonoBehaviour
         cooldown = 1f / data.fireRate;
         currentMuzzleIndex++;
         currentMuzzleIndex %= muzzles.Muzzles.Length;
-
+        
         PlayShootEffects();
     }
 
@@ -104,6 +104,11 @@ public abstract class Weapon : MonoBehaviour
     public void ReceiveAmmo()
     {
         currentBullets = data.maxBullets;
+    }
+
+    public void ReceiveInfiniteAmmo()
+    {
+        currentBullets = 9999;
     }
 
     //public void HandleRotation(Vector3 aimDir)

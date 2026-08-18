@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bf7fda427750df4981a857250ba2ab3, type: 3}
   m_Name: Maximum
   m_EditorClassIdentifier: Assembly-CSharp::CarStats
-  maxMotorTorque: 5000
+  maxMotorTorque: 6500
   torqueCurve:
     serializedVersion: 2
     m_Curve:
@@ -41,4 +41,4 @@ MonoBehaviour:
   maxSteerAngle: 20
   steerResponsiveness: 2.5
   brakeTorque: 20000
-  tireGrip: 2.5
+  tireGrip: 2.9

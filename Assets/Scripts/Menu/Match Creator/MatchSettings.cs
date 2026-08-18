@@ -1,19 +1,21 @@
 public static class MatchSettings
 {
-    public static int MapIndex { get; private set; }
+    public static string MapName { get; private set; }
     public static int BotCount { get; private set; }
     public static int Difficulty { get; private set; }
+    public static bool IsCampaign { get; private set; }
 
-    public static void SetNewMatchSettings(int mapIndex, int botCount, int difficulty)
+    public static void SetNewMatchSettings(string mapName, int botCount, int difficulty, bool isCampaign)
     {
-        if (mapIndex == 0)
+        if (string.IsNullOrEmpty(mapName))
         {
-            UnityEngine.Debug.LogError("Tried to set match settings map index to 0. Aborted.");
+            UnityEngine.Debug.LogError("Map name was null or empty. Aborted.");
             return;
         }
 
-        MapIndex = mapIndex;
+        MapName = mapName;
         BotCount = botCount;
         Difficulty = difficulty;
+        IsCampaign = isCampaign;
     }
 }

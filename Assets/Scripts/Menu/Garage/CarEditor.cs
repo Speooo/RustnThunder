@@ -12,9 +12,6 @@ public class CarEditor : MonoBehaviour
     [SerializeField] private PartDatabase partDatabase;
     [SerializeField] private WeaponDatabase weaponDatabase;
 
-    [Header("Prompt")]
-    [SerializeField] private ConfirmationPopup popup;
-
     [Header("Upgrades Handler")]
     [SerializeField] private GarageUpgradesHandler upgradeHandler;
 
@@ -38,12 +35,14 @@ public class CarEditor : MonoBehaviour
     private GameObject currentBody;
 
     public bool HasBody => currentBody != null;
-    public bool HasBonnet => addedParts.ContainsKey(SocketKey.Bonnet_Socket);
+    public bool HasBonnet => hasBonnet;
     public bool HasWheels => hasWheels;
     public bool HasEngineSlot => IsEngineOpen();
+
+    private bool hasBonnet;
     private bool hasWheels;
 
-    private void Start()
+    private void Awake()
     {
         if (SaveSystem.HasValidCarRecipe())
             LoadRecipe(SaveSystem.CurrentSave.activeCarRecipe);
@@ -56,7 +55,10 @@ public class CarEditor : MonoBehaviour
     public bool TryInsertPart(CarPartDefinition part)
     {
         if (part.type == PartType.None)
+        {
+            hasBonnet = false;
             return InsertBody(part);
+        }
 
         if (part.type == PartType.Wheel)
             return TryInsertWheelSet(part);
@@ -69,6 +71,7 @@ public class CarEditor : MonoBehaviour
                 Destroy(old);
             }
             addedParts.Clear();
+            hasBonnet = true;
         }
 
         return TryInsertSingle(part);
@@ -89,6 +92,15 @@ public class CarEditor : MonoBehaviour
 
         currentBody = Instantiate(bodyPart.prefab, carVisual);
         currentCarSockets = currentBody.GetComponent<CarSockets>();
+
+        // delete particles
+        ParticleSystem[] particles = currentBody.GetComponentsInChildren<ParticleSystem>();
+
+        foreach (ParticleSystem particle in particles)
+        {
+            Destroy(particle.gameObject);
+        }
+        // ---
 
         BumpFitmentVersion(); // bump version
 
@@ -334,7 +346,7 @@ public class CarEditor : MonoBehaviour
 
     public void DeleteRecipePrompt()
     {
-        popup.Show("Are you sure you want to reset your car build?", DeleteCurrentRecipe);
+        ConfirmationPopup.Instance.ShowPopup("Are you sure you want to reset your car build?", DeleteCurrentRecipe);
     }
 
     private void DeleteCurrentRecipe()
@@ -342,8 +354,7 @@ public class CarEditor : MonoBehaviour
         Destroy(currentBody);
 
         currentRecipe = null;
-        if (addedParts != null)
-            addedParts.Clear();
+        addedParts?.Clear();
         hasWheels = false;
         weaponPreview.currentWeapon = null;
 
@@ -351,6 +362,8 @@ public class CarEditor : MonoBehaviour
         currentCarSockets = null;
 
         BumpFitmentVersion(); // bump version
+
+        Debug.Log("DELETED current car recipe successfully.");
     }
 
     [ContextMenu("Debug Button")]

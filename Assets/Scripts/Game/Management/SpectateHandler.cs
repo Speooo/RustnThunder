@@ -37,11 +37,6 @@ public class SpectateHandler : MonoBehaviour
         StartCoroutine(HandleFinishCamera(point));
 
         activeFollowPoints.Remove(point);
-
-        if (!driver.IsPlayer || isSpectateActive)
-            return;
-
-        isSpectateActive = true;
     }
 
     private void Update()
@@ -90,9 +85,10 @@ public class SpectateHandler : MonoBehaviour
 
         yield return new WaitForSeconds(2f);
 
-        if (CameraController.Instance.CamFollowPoint == null)
+        if (RaceProgressManager.Instance.PlayerFinished && CameraController.Instance.CamFollowPoint == null)
         {
             ChangeSpectateTarget(true);
+            isSpectateActive = true;
         }
     }
 }

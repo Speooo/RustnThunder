@@ -18,15 +18,10 @@ public class AudioEmitter : MonoBehaviour
         ApplySettings(sound);
 
         audioSource.clip = clip;
-        audioSource.loop = sound.loop;
+        //audioSource.loop = sound.loop;
         
         audioSource.Play();
         StartCoroutine(ReturnAfter(clip));
-    }
-
-    public void Stop()
-    {
-        audioSource.Stop();
     }
 
     private void ApplySettings(SoundDefinition sound)

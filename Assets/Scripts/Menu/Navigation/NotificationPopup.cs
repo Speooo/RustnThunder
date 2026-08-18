@@ -1,39 +1,54 @@
-using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 using System;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class NotificationPopup : MonoBehaviour
+public class NotificationPopup : MenuScreen
 {
-    [SerializeField] private GameObject root;
     [SerializeField] private TMP_Text messageText;
 
     [Header("Button")]
     [SerializeField] private Button confirmButton;
 
+    public static NotificationPopup Instance { get; private set; }
+
     private Action confirmAction;
 
     private void Awake()
     {
-        root.SetActive(false);
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+
+        Instance = this;
 
         confirmButton.onClick.AddListener(Confirm);
+
+        gameObject.SetActive(false);
     }
 
-    public void Show(string message, Action confirm)
+    public void ShowPopup(string message, Action confirm)
     {
-        root.SetActive(true);
-
+        UIManager.Instance.ShowNewScreen(this);
+        Debug.Log("show popup ran");
         messageText.text = message;
         confirmAction = confirm;
+
+        EventSystem.current.SetSelectedGameObject(confirmButton.gameObject);
     }
 
     private void Confirm()
     {
-        root.SetActive(false);
-
         confirmAction?.Invoke();
 
         confirmAction = null;
+
+        UIManager.Instance.Back();
+
+        gameObject.SetActive(false);
     }
 }

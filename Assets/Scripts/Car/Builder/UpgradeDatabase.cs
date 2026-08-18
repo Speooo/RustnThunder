@@ -33,6 +33,9 @@ public class UpgradeDatabase : MonoBehaviour
 
     public CarStatModifier GetById(string id)
     {
+        if (byId == null)
+            BuildIdLookup();
+
         if (string.IsNullOrEmpty(id)) return null;
         
         return byId[id];

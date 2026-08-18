@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class PauseMenuUI : MonoBehaviour
 {
@@ -24,7 +23,7 @@ public class PauseMenuUI : MonoBehaviour
 
     private void OnEscapePressed()
     {
-        if (RaceProgressManager.Instance.IsRaceFinished) return;
+        if (RaceProgressManager.Instance != null && RaceProgressManager.Instance.IsRaceFinished) return;
 
         if (isPaused)
         {
@@ -63,22 +62,20 @@ public class PauseMenuUI : MonoBehaviour
     {
         TimeNormal();
 
-        SceneManager.LoadScene(0);
+        GameFlowManager.Instance.ReturnToMenu();
     }
 
     private void TimeNormal()
     {
         Time.timeScale = 1f;
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        PlayerInputManager.Instance.DisableUI();
     }
 
     private void TimeFreeze()
     {
         Time.timeScale = 0f;
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        PlayerInputManager.Instance.EnableUI();
     }
 }

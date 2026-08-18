@@ -1,9 +1,10 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using System;
 
-public class ConfirmationPopup : MonoBehaviour
+public class ConfirmationPopup : MenuScreen
 {
     [SerializeField] private GameObject root;
     [SerializeField] private TMP_Text messageText;
@@ -12,38 +13,61 @@ public class ConfirmationPopup : MonoBehaviour
     [SerializeField] private Button confirmButton;
     [SerializeField] private Button cancelButton;
 
+    public static ConfirmationPopup Instance { get; private set; }
+
     private Action onConfirm;
     private Action onCancel;
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+
+        Instance = this;
+
         root.SetActive(false);
 
         confirmButton.onClick.AddListener(Confirm);
         cancelButton.onClick.AddListener(Cancel);
     }
 
-    public void Show(string message, Action confirmAction, Action cancelAction = null)
+    public void ShowPopup(string message, Action confirmAction, Action cancelAction = null)
     {
         root.SetActive(true);
+        UIManager.Instance.ShowNewScreen(this);
 
         messageText.text = message;
 
         onConfirm = confirmAction;
         onCancel = cancelAction;
+
+        EventSystem.current.SetSelectedGameObject(firstSelectedObject.gameObject);
     }
 
     private void Confirm()
     {
-        root.SetActive(false);
-
         onConfirm?.Invoke();
+
+        OnClosedPopup();
     }
 
     private void Cancel()
     {
+        onCancel?.Invoke();
+
+        OnClosedPopup();
+    }
+
+    private void OnClosedPopup()
+    {
         root.SetActive(false);
 
-        onCancel?.Invoke();
+        onConfirm = null;
+        onCancel = null;
+
+        UIManager.Instance.Back();
     }
 }

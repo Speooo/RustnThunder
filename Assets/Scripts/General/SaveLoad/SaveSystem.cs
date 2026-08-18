@@ -4,20 +4,11 @@ using UnityEngine;
 
 public static class SaveSystem
 {
-    public const int CurrentSaveVersion = 1;
-
     private const string FileName = "save.json";
 
     private static string FilePath => Path.Combine(Application.persistentDataPath, FileName);
 
     public static SaveData CurrentSave { get; private set; }
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void InitialiseOnLoad()
-    {
-        //DeleteSave();
-        Initialise();
-    }
 
     public static void Initialise()
     {
@@ -28,25 +19,6 @@ public static class SaveSystem
         }
 
         CurrentSave = loadedSave;
-
-        UnlocksManager.PullMapsBeaten(CurrentSave.highestLevelsBeaten);
-        UnlocksManager.PullPartsUnlocked(CurrentSave.partsUnlocked);
-        UnlocksManager.PullUpgradesUnlocked(CurrentSave.upgradesUnlocked);
-
-        foreach (var kvp in UnlocksManager.MapDifficultiesBeaten)
-        {
-            Debug.Log($"Level beaten from save... map: {kvp.Key}. difficulty: {kvp.Value}.");
-        }
-
-        foreach (var part in UnlocksManager.PartsUnlocked)
-        {
-            Debug.Log($"Unlocked part from save: { part}");
-        }
-
-        foreach (var upgrade in UnlocksManager.UpgradesUnlocked)
-        {
-            Debug.Log($"Unlocked upgrade from save: {upgrade}");
-        }
     }
 
     public static void Save()
@@ -87,7 +59,7 @@ public static class SaveSystem
             if (data == null)
                 return false;
 
-            if (data.saveVersion != CurrentSaveVersion)
+            if (data.saveVersion != Application.version)
                 return false;
 
             return true;

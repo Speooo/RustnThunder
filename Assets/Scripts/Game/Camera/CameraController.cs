@@ -17,10 +17,7 @@ public class CameraController : MonoBehaviour
     
     private void Awake() 
     { 
-        Instance = this; 
-
-        Cursor.visible = false; 
-        Cursor.lockState = CursorLockMode.Locked; 
+        Instance = this;
 
         cineCam = GetComponent<CinemachineCamera>();
     }

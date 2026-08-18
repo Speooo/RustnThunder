@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db868c680612a60458efd8666988328e, type: 3}
+  m_Name: Music Playlist
+  m_EditorClassIdentifier: Assembly-CSharp::MusicPlaylist
+  tracks:
+  - {fileID: 8300000, guid: 86c25a92d56d4414a8ee7cbe579e14cc, type: 3}
+  - {fileID: 8300000, guid: 62e5126e7313ec443bceec42e8ebfc04, type: 3}
+  - {fileID: 8300000, guid: e029440ad8f155d4fbeebcb8d438ea8b, type: 3}
+  - {fileID: 8300000, guid: 83290ca3d0272884d991a39569e8cd33, type: 3}
+  - {fileID: 8300000, guid: b2f2b421e4183a94980c2dc6639fa162, type: 3}
+  - {fileID: 8300000, guid: 02dd25ea7203ad64182952e13f45d85f, type: 3}
+  - {fileID: 8300000, guid: 8cd9df188790a244f84c370bae8bbaa1, type: 3}
+  - {fileID: 8300000, guid: 47a7d0a06fcc5d04e9ee07aca4a5ba90, type: 3}
+  - {fileID: 8300000, guid: 2c82dcbae52435340b31e5acc3db474e, type: 3}
+  - {fileID: 8300000, guid: eeb12157cc9a3084999d3c4bb19a8735, type: 3}
+  - {fileID: 8300000, guid: 899bab669ff31944c818221dcecaef8b, type: 3}
+  - {fileID: 8300000, guid: e7e4fe25903c2da4c866662796d9ddb1, type: 3}
+  - {fileID: 8300000, guid: 856ccf09082b7bc4383cd09f891b41e4, type: 3}
+  - {fileID: 8300000, guid: ec95a56c991ef424b9c6569b6458a72f, type: 3}
+  - {fileID: 8300000, guid: 6b612517a84d83c40be22d14c86adff5, type: 3}
+  - {fileID: 8300000, guid: 7b63ce5cd4e20f247a7c7f8d8a8d7cae, type: 3}
+  - {fileID: 8300000, guid: a8bf6a9538b3b0d40ac801b98502e31a, type: 3}
+  - {fileID: 8300000, guid: 9e2a00ca2bfeef142991bac19d68a282, type: 3}

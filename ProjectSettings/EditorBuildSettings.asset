@@ -6,16 +6,28 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Bootstrap.unity
+    guid: f35e6b11d23cff144a735611b49df475
+  - enabled: 1
+    path: Assets/Scenes/Setup Scene.unity
+    guid: 90134e8ba1e8a9541896a1db38381602
+  - enabled: 1
+    path: Assets/Scenes/Splash.unity
+    guid: ec6c71b4174c9b84893beeb00585bb17
+  - enabled: 1
+    path: Assets/Scenes/Intro Scene.unity
+    guid: af93c02a549849b49b9ff51efb0c92ea
+  - enabled: 1
     path: Assets/Scenes/Main Menu.unity
     guid: 3085cab87250f30428025fe988b47a49
   - enabled: 1
-    path: Assets/Scenes/Race Map 1 Desert.unity
+    path: Assets/Scenes/Map 1 Desert.unity
     guid: acddc1ffa6357ec4c8266c32f787b144
   - enabled: 1
-    path: Assets/Scenes/Race Map 2 Meadows.unity
+    path: Assets/Scenes/Map 2 Meadows.unity
     guid: 1e58bc4fee8a6e6498cd4d87a21dad74
   - enabled: 1
-    path: Assets/Scenes/Race Map 3 Mountains.unity
+    path: Assets/Scenes/Map 3 Mountains.unity
     guid: 2d827b711a3e35f4cb70172b9c1b4321
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

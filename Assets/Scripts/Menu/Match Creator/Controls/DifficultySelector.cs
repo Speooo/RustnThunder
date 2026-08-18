@@ -9,23 +9,23 @@ public class DifficultySelector : MonoBehaviour
     private const string mediumDifficulty = "Medium";
     private const string hardDifficulty = "Hard";
 
-    private int currentAmount = 0;
+    private int currentDifficulty = 0;
     private int maxDifficulty = 2;
 
     public event System.Action<int> OnDifficultyChanged;
 
     public void IncrementDifficulty()
     {
-        currentAmount++;
+        currentDifficulty++;
 
-        if (currentAmount > maxDifficulty)
+        if (currentDifficulty > maxDifficulty)
         {
-            currentAmount = maxDifficulty;
+            currentDifficulty = maxDifficulty;
         }
 
-        OnDifficultyChanged?.Invoke(currentAmount);
+        OnDifficultyChanged?.Invoke(currentDifficulty);
 
-        switch (currentAmount)
+        switch (currentDifficulty)
         {
             case 0:
                 textResult.text = easyDifficulty;
@@ -41,16 +41,16 @@ public class DifficultySelector : MonoBehaviour
 
     public void DecrementDifficulty()
     {
-        currentAmount--;
+        currentDifficulty--;
 
-        if (currentAmount < 0)
+        if (currentDifficulty < 0)
         {
-            currentAmount = 0;
+            currentDifficulty = 0;
         }
 
-        OnDifficultyChanged?.Invoke(currentAmount);
+        OnDifficultyChanged?.Invoke(currentDifficulty);
 
-        switch (currentAmount)
+        switch (currentDifficulty)
         {
             case 0:
                 textResult.text = easyDifficulty;

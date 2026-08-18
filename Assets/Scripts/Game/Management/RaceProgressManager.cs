@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+[DefaultExecutionOrder(-50)]
 public class RaceProgressManager : MonoBehaviour
 {
     public static RaceProgressManager Instance { get; private set; }
@@ -15,6 +16,7 @@ public class RaceProgressManager : MonoBehaviour
     public SplineGuideAsset Guide => guide;
     public int TotalLaps => lapsToFinish;
     public int TotalGuideIndexes => guide.points.Count;
+    public bool PlayerFinished => playerFinished;
 
     private List<CarDriver> drivers;
 
@@ -25,6 +27,7 @@ public class RaceProgressManager : MonoBehaviour
     private int nextFinishPlace = 0;
 
     private int carsFinished = 0;
+    private bool playerFinished = false;
 
     private float raceTimer;
 
@@ -102,6 +105,9 @@ public class RaceProgressManager : MonoBehaviour
             driver.FinishedTime = raceTimer;
             driver.HasFinished = true;
             driver.FinishPlace = ++nextFinishPlace;
+
+            if (!playerFinished && driver.IsPlayer)
+                playerFinished = true;
 
             driver.Car.GetComponent<OnFinishedCarStopper>().StopCarComponents();
             OnDriverFinished?.Invoke(driver);
@@ -234,18 +240,9 @@ public class RaceProgressManager : MonoBehaviour
 
         if (driver == null) return;
 
-        driver.FinishedTime = raceTimer;
-        driver.HasFinished = true;
-        driver.FinishPlace = ++nextFinishPlace;
+        driver.CheckpointPassed = true;
+        driver.CurrentLap = lapsToFinish + 1;
 
-        driver.Car.GetComponent<OnFinishedCarStopper>().StopCarComponents();
-        OnDriverFinished?.Invoke(driver);
-
-        carsFinished++;
-
-        if (carsFinished >= drivers.Count)
-        {
-            IsRaceFinished = true;
-        }
+        CarPassedFinishLine(driver);
     }
 }

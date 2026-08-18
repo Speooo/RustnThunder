@@ -25,14 +25,8 @@ public class OptionsUISoundSettings : MonoBehaviour
 
     private void OnSliderChanged(float value)
     {
-        ApplyVolume(value);
+        AudioManager.Instance.SetVolume(mixerParameter, value);
         SaveValue(value);
-    }
-
-    private void ApplyVolume(float value)
-    {
-        value = Mathf.Max(value, 0.01f);
-        mixer.SetFloat(mixerParameter, Mathf.Log10(value) * 20f);
     }
 
     private float GetSavedValue()
